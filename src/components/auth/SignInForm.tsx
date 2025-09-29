@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
+import { API_BASE_URL } from "@/lib/config";
 
 export default function SignInForm() {
   const [isLoading, setIsLoading] = useState(false);
@@ -23,7 +24,7 @@ export default function SignInForm() {
     
     try {
       // Get the Microsoft login URL from the Rails backend
-      const response = await fetch('http://localhost:4000/api/v1/auth/login_url', {
+      const response = await fetch(`${API_BASE_URL}/api/v1/auth/login_url`, {
         credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
