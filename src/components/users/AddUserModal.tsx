@@ -44,13 +44,14 @@ export default function AddUserModal({ isOpen, onClose, onSuccess }: AddUserModa
     setError(null);
 
     try {
-      // Filter out empty values
-      const dataToSend: Partial<CreateUserData> = {
+      // Create properly typed data object with required fields
+      const dataToSend: CreateUserData = {
         email: formData.email,
         first_name: formData.first_name,
         last_name: formData.last_name,
       };
 
+      // Add optional fields if present
       if (formData.name) dataToSend.name = formData.name;
       if (formData.organisation_id) dataToSend.organisation_id = formData.organisation_id;
 
