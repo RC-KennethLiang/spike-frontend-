@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import type { CreateUserData, Organisation } from "@/types/user";
+import type { CreateUserData } from "@/types/user";
 import { usersApi } from "@/lib/api/users";
 import { organisationsApi } from "@/lib/api/organisations";
 
@@ -18,9 +18,8 @@ export default function AddUserModal({ isOpen, onClose, onSuccess }: AddUserModa
     last_name: "",
     name: "",
     organisation_id: "",
-    password: "",
   });
-  const [organisations, setOrganisations] = useState<any[]>([]);
+  const [organisations, setOrganisations] = useState<Array<{ id: string; name: string }>>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -46,7 +45,7 @@ export default function AddUserModal({ isOpen, onClose, onSuccess }: AddUserModa
 
     try {
       // Filter out empty values
-      const dataToSend: any = {
+      const dataToSend: Partial<CreateUserData> = {
         email: formData.email,
         first_name: formData.first_name,
         last_name: formData.last_name,
@@ -54,7 +53,6 @@ export default function AddUserModal({ isOpen, onClose, onSuccess }: AddUserModa
 
       if (formData.name) dataToSend.name = formData.name;
       if (formData.organisation_id) dataToSend.organisation_id = formData.organisation_id;
-      if (formData.password) dataToSend.password = formData.password;
 
       await usersApi.create(dataToSend);
       onSuccess();
@@ -65,7 +63,6 @@ export default function AddUserModal({ isOpen, onClose, onSuccess }: AddUserModa
         last_name: "",
         name: "",
         organisation_id: "",
-        password: "",
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create user");
@@ -80,7 +77,7 @@ export default function AddUserModal({ isOpen, onClose, onSuccess }: AddUserModa
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
         <h2 className="mb-4 text-xl font-semibold text-gray-900 dark:text-white">
-          Add New User
+          Invite New User
         </h2>
 
         {error && (
@@ -160,20 +157,16 @@ export default function AddUserModal({ isOpen, onClose, onSuccess }: AddUserModa
             </select>
           </div>
 
-          <div>
-            <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-              Password
-            </label>
-            <input
-              type="password"
-              value={formData.password}
-              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-              className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
-              placeholder="Leave empty for SSO users"
-            />
-            <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              Only required for local authentication users
-            </p>
+          <div className="rounded-lg bg-blue-50 p-4 dark:bg-blue-900/20">
+            <div className="flex gap-2">
+              <svg className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+              </svg>
+              <div className="text-sm text-blue-800 dark:text-blue-200">
+                <p className="font-medium mb-1">Invitation will be sent via email</p>
+                <p>The user will receive an invitation email with a link to sign in using their Microsoft account.</p>
+              </div>
+            </div>
           </div>
 
           <div className="flex gap-3 pt-4">
@@ -189,7 +182,7 @@ export default function AddUserModal({ isOpen, onClose, onSuccess }: AddUserModa
               disabled={loading}
               className="flex-1 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50 dark:bg-blue-600 dark:hover:bg-blue-700"
             >
-              {loading ? "Creating..." : "Create User"}
+              {loading ? "Sending Invitation..." : "Send Invitation"}
             </button>
           </div>
         </form>

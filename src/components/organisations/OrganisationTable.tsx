@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Organisation } from "@/types/organisation";
 import { organisationsApi } from "@/lib/api/organisations";
 import AddOrganisationModal from "./AddOrganisationModal";
@@ -15,11 +15,7 @@ export default function OrganisationTable() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
 
-  useEffect(() => {
-    loadOrganisations();
-  }, [page]);
-
-  const loadOrganisations = async () => {
+  const loadOrganisations = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
@@ -34,7 +30,11 @@ export default function OrganisationTable() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [page]);
+
+  useEffect(() => {
+    loadOrganisations();
+  }, [loadOrganisations]);
 
   const handleDelete = async (id: string) => {
     if (!confirm("Are you sure you want to delete this organisation?")) return;

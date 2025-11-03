@@ -8,15 +8,10 @@ import { useTenant } from "../context/TenantContext";
 import TenantHeader from "../components/tenant/TenantHeader";
 import {
   BoxCubeIcon,
-  CalenderIcon,
   ChevronDownIcon,
   GridIcon,
   HorizontaLDots,
-  ListIcon,
   PageIcon,
-  PieChartIcon,
-  PlugInIcon,
-  TableIcon,
   UserCircleIcon,
 } from "../icons/index";
 

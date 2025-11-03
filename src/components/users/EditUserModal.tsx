@@ -20,10 +20,9 @@ export default function EditUserModal({ user, isOpen, onClose, onSuccess }: Edit
     name: user.name || "",
     organisation_id: user.organisation_id || "",
   });
-  const [organisations, setOrganisations] = useState<any[]>([]);
+  const [organisations, setOrganisations] = useState<Array<{ id: string; name: string }>>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [passwordUpdate, setPasswordUpdate] = useState("");
 
   useEffect(() => {
     if (isOpen) {
@@ -36,7 +35,6 @@ export default function EditUserModal({ user, isOpen, onClose, onSuccess }: Edit
         name: user.name || "",
         organisation_id: user.organisation_id || "",
       });
-      setPasswordUpdate("");
     }
   }, [isOpen, user]);
 
@@ -55,12 +53,7 @@ export default function EditUserModal({ user, isOpen, onClose, onSuccess }: Edit
     setError(null);
 
     try {
-      const dataToSend: any = { ...formData };
-      
-      // Add password if provided
-      if (passwordUpdate) {
-        dataToSend.password = passwordUpdate;
-      }
+      const dataToSend: Partial<UpdateUserData> = { ...formData };
 
       // Remove empty name if not set
       if (!dataToSend.name) {
@@ -167,28 +160,16 @@ export default function EditUserModal({ user, isOpen, onClose, onSuccess }: Edit
             </select>
           </div>
 
-          {user.provider !== "microsoft" && (
-            <div>
-              <label className="mb-2 block text-sm font-medium text-gray-700 dark:text-gray-300">
-                New Password
-              </label>
-              <input
-                type="password"
-                value={passwordUpdate}
-                onChange={(e) => setPasswordUpdate(e.target.value)}
-                className="w-full rounded-lg border border-gray-300 px-4 py-2 text-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-800 dark:text-white"
-                placeholder="Leave empty to keep current password"
-              />
+          <div className="rounded-lg bg-blue-50 p-3 dark:bg-blue-900/20">
+            <div className="flex gap-2">
+              <svg className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+              </svg>
+              <div className="text-sm text-blue-800 dark:text-blue-200">
+                <p>This user authenticates via Microsoft SSO.</p>
+              </div>
             </div>
-          )}
-
-          {user.provider === "microsoft" && (
-            <div className="rounded-lg bg-blue-50 p-3 dark:bg-blue-900/20">
-              <p className="text-sm text-blue-800 dark:text-blue-200">
-                This user authenticates via Microsoft SSO. Password cannot be changed.
-              </p>
-            </div>
-          )}
+          </div>
 
           <div className="flex gap-3 pt-4">
             <button
